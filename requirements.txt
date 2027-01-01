@@ -2,7 +2,6 @@ fastapi
 uvicorn[standard]
 pydantic-settings
 python-multipart
-pytest
 httpx
 sentence-transformers
 pinecone
