@@ -4,4 +4,8 @@ pydantic-settings
 python-multipart
 pytest
 httpx
-pypdf
+sentence-transformers
+pinecone
+python-dotenv
+pdfplumber
+google-genai
