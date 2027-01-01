@@ -1,6 +1,8 @@
-
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
+
+from backend.app.rag_service import answer_question
 
 app = FastAPI(
     title="NyayaSetu API",
@@ -15,6 +17,10 @@ app.add_middleware(
 )
 
 
+class QuestionRequest(BaseModel):
+    question: str = Field(min_length=3, max_length=2000)
+
+
 @app.get("/health")
 def health_check():
     return {
@@ -26,3 +32,15 @@ def health_check():
 @app.get("/")
 def root():
     return {"message": "Welcome to NyayaSetu"}
+
+
+@app.post("/ask")
+def ask_question(request: QuestionRequest):
+    try:
+        return answer_question(request.question.strip())
+
+    except Exception as error:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Unable to process question: {str(error)}",
+        )
